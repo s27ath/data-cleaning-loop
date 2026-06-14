@@ -1,0 +1,12 @@
+=== Loop started Fri Jun 12 04:22:22 EDT 2026 ===
+--- Attempt 1 ---
+All 8/8 checks passed. The `clean.py` script handles all the data quality issues:
+
+- **Duplicates**: dropped 30 exact duplicate rows
+- **Timestamps**: normalized 3 formats (ISO, MM/DD/YYYY HH:MM, DD-Mon-YYYY HH:MM:SS) to `YYYY-MM-DD HH:MM:SS`
+- **Labels**: stripped whitespace, lowercased, dropped rows with null/empty/OOV labels (`truck`, `dog`, `unknown`, NaN)
+- **Confidence**: converted `"xx%"` → float and stripped whitespace from `" 0.92 "` style values
+- **Bbox glitches**: took `abs()` of negative coordinate values
+
+Final row count: 423 (well above the 400 minimum).
+8/8 checks passed
